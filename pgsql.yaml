@@ -1,0 +1,31 @@
+name: pgsql
+services:
+  postgres:
+    container_name: postgres_db
+    image: postgres
+    restart: always
+    ports:
+      - 5432:5432
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $$POSTGRES_USER -d $$POSTGRES_DB"]
+      interval: 10s
+      timeout: 10s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql
+
+    env_file:
+      - "../src/.env"
+
+  pgadmin:
+    container_name: pgadmin
+    image: dpage/pgadmin4:latest
+    ports:
+      - 2081:80
+    environment:
+      PGADMIN_DEFAULT_EMAIL: dev@example.org
+      PGADMIN_DEFAULT_PASSWORD: devpassword
+
+
+volumes:
+  pgdata:
